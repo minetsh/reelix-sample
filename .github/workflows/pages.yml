@@ -3,7 +3,6 @@ name: Deploy playground to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**']
   workflow_dispatch:
 
 permissions:
@@ -17,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
